@@ -69,6 +69,9 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
+                    // Allow CORS preflight requests
+        .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+
                         // Public read endpoints
                         .requestMatchers(HttpMethod.GET, "/api/projects/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/experience/**").permitAll()
